@@ -1,0 +1,48 @@
+
+@baseUrl = http://127.0.0.1:8000/api
+@productId = 1
+
+### 1. Get Categories Tree
+GET {{baseUrl}}/categories/tree
+Accept: application/json
+
+###
+
+### 2. Get All Products
+GET {{baseUrl}}/products
+Accept: application/json
+
+###
+
+### 3. Adjust Stock
+POST {{baseUrl}}/stock/adjust
+Content-Type: application/json
+Accept: application/json
+
+{
+    "product_id": 10,
+    "quantity": 3,
+    "warehouse_id": 1,
+    "movement_type": "stock_in",
+    "note": "Initial stock entry"
+}
+
+###
+
+### 4. Get Inventory Summary
+GET {{baseUrl}}/inventory/summary
+Accept: application/json
+
+###
+
+### 5. Get Low Stock Products
+GET {{baseUrl}}/inventory/low-stock
+Accept: application/json
+
+###
+
+### 6. Get Product Stock Movements
+GET {{baseUrl}}/products/{{productId}}/movements
+Accept: application/json
+
+###
